@@ -857,7 +857,7 @@ const TOPIC = {
   testDate: '2026-12-16',
   revIcon: 'trex',
   examIcon: 'fossile',
-  examVersion: 2, // pages 23 à 27 ajoutées : un ancien test commencé repart de zéro
+  examVersion: 3, // pages 23 à 27 ajoutées : un ancien test commencé repart de zéro
   examInstant: true, // demandé par papa : dans le test, chaque réponse est corrigée tout de suite
   plan: [
     'Samedi 12 décembre : les leçons 1, 2 et 3.',
@@ -1240,28 +1240,53 @@ const EXAM = {
     { key: 'b', name: 'Partie B', lvl: 'Niveau difficile', pts: 30, items: [
       { id: 'B1', k: 'open', pts: 8, lines: 4, q: 'Quelles sont les deux hypothèses sur la disparition des dinosaures ? Et pourquoi les dinosaures n’ont-ils pas survécu ensuite ?',
         model: ['De violentes éruptions volcaniques, ou la chute d’une énorme météorite. Ensuite, le climat a changé et les dinosaures ont manqué de nourriture.'],
-        check: [{ t: 'De violentes éruptions volcaniques.', p: 3 }, { t: 'La chute d’une énorme météorite.', p: 3 }, { t: 'Le climat a changé ou la nourriture a manqué.', p: 2 }] },
+        check: [{ t: 'De violentes éruptions volcaniques.', p: 3 }, { t: 'La chute d’une énorme météorite.', p: 3 }, { t: 'Le climat a changé ou la nourriture a manqué.', p: 2 }],
+        app: { k: 'pick', q: 'La disparition des dinosaures : choisis les bons mots.', why: 'Éruptions volcaniques ou météorite, puis le climat a changé et la nourriture a manqué.', rows: [
+          ['Première hypothèse : de violentes ', { o: ['inondations', 'éruptions volcaniques', 'tempêtes de sable'], a: 1 }, '.'],
+          ['Deuxième hypothèse : la chute d’une énorme ', { o: ['montagne', 'vague', 'météorite'], a: 2 }, '.'],
+          ['Ensuite, ', { o: ['le climat', 'la couleur du ciel', 'la forme des montagnes'], a: 0 }, ' a changé.'],
+          ['Les dinosaures ont manqué de ', { o: ['place', 'nourriture', 'lumière'], a: 1 }, '.'],
+        ] } },
       { id: 'B2', k: 'multi', pts: 6, q: 'Coche tout ce que les empreintes peuvent nous apprendre.', opts: [
         { t: 'le nombre de doigts', ok: true }, { t: 'la couleur de la peau' }, { t: 'si l’animal marchait ou courait', ok: true }, { t: 'le bruit qu’il faisait' }, { t: 'son poids', ok: true }, { t: 's’il vivait seul ou en groupe', ok: true },
       ], why: 'Aussi s’il était bipède ou quadrupède.' },
       { id: 'B3', k: 'mc', pts: 4, q: 'On découvre un animal disparu avec de longues dents pointues et tranchantes. Que peut-on dire ?', opts: ['Il mangeait de la viande.', 'Il mangeait des feuilles.', 'Il était très lent.'], a: 0, why: 'Dents pointues et tranchantes : carnivore.' },
       { id: 'B4', k: 'open', pts: 6, lines: 3, q: 'Dans l’expérience des faux fossiles, quel est le but ? Et que remarques-tu quand tu retires l’objet ?',
         model: ['Le but est de comprendre la formation d’un fossile. Quand on retire l’objet, sa forme reste dans la pâte.'],
-        check: [{ t: 'Comprendre la formation d’un fossile.', p: 3 }, { t: 'La forme de l’objet reste dans la pâte.', p: 3 }] },
+        check: [{ t: 'Comprendre la formation d’un fossile.', p: 3 }, { t: 'La forme de l’objet reste dans la pâte.', p: 3 }],
+        app: { k: 'pick', q: 'L’expérience des faux fossiles : choisis la bonne fin de chaque phrase.', why: 'La forme reste, comme une empreinte.', rows: [
+          ['Le but est de comprendre ', { o: ['la cuisson d’une galette', 'le sommeil d’un dinosaure', 'la formation d’un fossile'], a: 2 }, '.'],
+          ['Quand on retire l’objet, ', { o: ['sa forme reste dans la pâte', 'la pâte redevient de la farine', 'la pâte devient de l’eau'], a: 0 }, '.'],
+        ] } },
       { id: 'B5', k: 'open', pts: 6, lines: 3, dap: true, q: 'Dans l’expérience, as-tu créé un vrai fossile ? Explique ta réponse.',
         model: ['Non, je l’ai fabriqué avec de la pâte en une semaine. Un vrai fossile se forme très lentement, dans la roche, pendant des millions d’années.'],
-        check: [{ t: 'Non.', p: 2 }, { t: 'On l’a fabriqué avec de la pâte.', p: 2 }, { t: 'Un vrai fossile met très longtemps à se former, dans la roche.', p: 2 }] },
+        check: [{ t: 'Non.', p: 2 }, { t: 'On l’a fabriqué avec de la pâte.', p: 2 }, { t: 'Un vrai fossile met très longtemps à se former, dans la roche.', p: 2 }],
+        app: { k: 'pick', q: 'Dans l’expérience, as-tu créé un vrai fossile ? Choisis les bons mots pour expliquer.', why: 'C’est un faux fossile.', rows: [
+          [{ o: ['Oui, c’est un vrai fossile', 'Non, c’est un faux fossile', 'Oui, parce qu’il a la forme d’un fossile'], a: 1 }, ', parce que je l’ai ', { o: ['fabriqué avec de la pâte', 'laissé sécher près d’une source de chaleur pendant des millions d’années', 'trouvé en fouillant le sol'], a: 0 }, '.'],
+          ['Un vrai fossile se forme ', { o: ['en une semaine, sur une assiette', 'en une heure, près d’une source de chaleur', 'très lentement, dans la roche'], a: 2 }, '.'],
+        ] } },
     ] },
     { key: 'c', name: 'Partie C', lvl: 'Défi', pts: 20, items: [
       { id: 'C1', k: 'open', pts: 8, lines: 4, q: 'Un paléontologue trouve, pour un animal inventé : des dents plates et beaucoup d’empreintes de la même sorte, très proches les unes des autres. Elles montrent que l’animal marchait sur quatre pattes. Que peux-tu dire de cet animal ? Explique avec les indices.',
         model: ['Il était herbivore, parce que ses dents sont plates. Il était quadrupède, parce que les empreintes montrent quatre pattes. Il vivait en groupe, parce qu’il y a beaucoup d’empreintes proches.'],
-        check: [{ t: 'Herbivore, à cause des dents plates.', p: 3 }, { t: 'Quadrupède, à cause des quatre pattes.', p: 2 }, { t: 'Il vivait en groupe, à cause des nombreuses empreintes proches.', p: 3 }] },
+        check: [{ t: 'Herbivore, à cause des dents plates.', p: 3 }, { t: 'Quadrupède, à cause des quatre pattes.', p: 2 }, { t: 'Il vivait en groupe, à cause des nombreuses empreintes proches.', p: 3 }],
+        app: { k: 'pick', q: 'Un paléontologue trouve, pour un animal inventé : des dents larges, sans pointes et sans bord coupant, et beaucoup d’empreintes de la même sorte, très proches les unes des autres. On y voit des pattes avant et des pattes arrière posées au sol. Complète avec les indices.', why: 'Dents sans pointes : plates, donc herbivore. Quatre pattes au sol : quadrupède. Beaucoup d’empreintes proches : en groupe.', rows: [
+          ['Ses dents sont ', { o: ['pointues', 'plates', 'tranchantes'], a: 1 }, ', donc il était ', { o: ['carnivore', 'herbivore'], a: 1 }, '.'],
+          ['Il était ', { o: ['bipède', 'quadrupède'], a: 1 }, ' et il vivait ', { o: ['en groupe', 'en solitaire'], a: 0 }, '.'],
+        ] } },
       { id: 'C2', k: 'open', pts: 6, lines: 3, q: 'Comment sait-on que les oiseaux ont eu des ancêtres dinosaures ?',
         model: ['On a trouvé le fossile d’un dinosaure avec des plumes, comme les oiseaux.'],
-        check: [{ t: 'On a trouvé un fossile de dinosaure.', p: 2 }, { t: 'Ce dinosaure avait des plumes.', p: 4 }] },
+        check: [{ t: 'On a trouvé un fossile de dinosaure.', p: 2 }, { t: 'Ce dinosaure avait des plumes.', p: 4 }],
+        app: { k: 'pick', q: 'Comment sait-on que les oiseaux ont eu des ancêtres dinosaures ?', why: 'Un dinosaure avec des plumes, comme les oiseaux.', rows: [
+          ['On a trouvé ', { o: ['un oiseau vivant très vieux', 'le fossile d’un dinosaure', 'un œuf de poule'], a: 1 }, ' avec ', { o: ['des nageoires', 'des écailles de poisson', 'des plumes'], a: 2 }, '.'],
+        ] } },
       { id: 'C3', k: 'open', pts: 6, lines: 3, dap: true, q: 'Est-ce que tous les animaux deviennent des fossiles quand ils meurent ? Explique ta réponse.',
         model: ['Non. Beaucoup se font manger ou se décomposent. Il faut des parties dures qui sont ensevelies sous des couches de sol et qui se transforment en roche.'],
-        check: [{ t: 'Non.', p: 2 }, { t: 'Le corps se fait manger ou se décompose.', p: 2 }, { t: 'Il faut des parties dures ensevelies qui deviennent de la roche.', p: 2 }] },
+        check: [{ t: 'Non.', p: 2 }, { t: 'Le corps se fait manger ou se décompose.', p: 2 }, { t: 'Il faut des parties dures ensevelies qui deviennent de la roche.', p: 2 }],
+        app: { k: 'pick', q: 'Est-ce que tous les animaux deviennent des fossiles quand ils meurent ? Choisis les bons mots.', why: 'Les os et les dents peuvent rester ; les tissus mous disparaissent.', rows: [
+          [{ o: ['Non, pas tous', 'Oui, tous', 'Oui, mais seulement après une semaine'], a: 0 }, '. Beaucoup ', { o: ['se transforment vite en roche', 'se font manger', 'restent intacts pour toujours'], a: 1 }, ' ou se décomposent.'],
+          ['Pour devenir un fossile, il faut des parties ', { o: ['molles', 'les plus grandes', 'dures'], a: 2 }, ' ensevelies sous des couches de sol.'],
+        ] } },
     ] },
   ],
 };</script>
@@ -1276,6 +1301,8 @@ const EXAM = {
   // 11 (Mon plan, procena, jedno pitanje na kraju), 13 (stranica « Pour papa »), 15 (pitanja na koja se piše odgovor).
   const T = (typeof TOPIC !== 'undefined' && TOPIC) || {};
   const EX = (typeof EXAM !== 'undefined' && EXAM) || null; // v4
+  // examInstant : une question écrite peut avoir une version « app » corrigée automatiquement (le test sur papier garde la question écrite)
+  if (EX && T.examInstant) EX.parts.forEach(P => { P.items = P.items.map(it => it.app ? Object.assign({ id: it.id, pts: it.pts, dap: it.dap, ext: it.ext }, it.app) : it); });
   // v3 : style des figures (SVG écrits dans data.js)
   try { const st = document.createElement('style'); st.textContent = '.qfig,.lfig{margin:10px auto;text-align:center}.qfig svg,.lfig svg{max-width:100%;height:auto;display:block;margin:0 auto}.lfig figcaption{font-size:15px;opacity:.8;margin-top:4px}.lfigs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));padding:0 12px 12px}.qfig{max-width:520px}.tfi .qfig{max-width:420px}'; document.head.appendChild(st); } catch (e) { }
   // ---------- utilitaires ----------
@@ -2030,7 +2057,7 @@ const EXAM = {
       const per = EX.parts.map(P => P.items.reduce((n, it) => n + exScore(it, ex.ans[it.id], ex.open[it.id]), 0));
       const tot = per.reduce((a, b) => a + b, 0);
       totals.innerHTML = `<h3>${esc('Mes points')}</h3><table>${EX.parts.map((P, i) => `<tr><td>${esc(P.name + ' · ' + P.lvl)}</td><td class="r">${pt(per[i])} / ${P.pts}</td></tr>`).join('')}<tr class="t"><td>Total</td><td class="r">${pt(tot)} / 100</td></tr></table>
-        <p class="hint-small">${esc('Pour les questions « explique », coche toi-même les idées qui sont dans ta réponse : tes points se mettent à jour. Papa vérifie avec toi.')}</p>`;
+        ${exItems().some(x => x.it.k === 'open') ? `<p class="hint-small">${esc('Pour les questions « explique », coche toi-même les idées qui sont dans ta réponse : tes points se mettent à jour. Papa vérifie avec toi.')}</p>` : ''}`;
       if (ex.logIdx != null && ST.exLog && ST.exLog[ex.logIdx]) {
         const e = ST.exLog[ex.logIdx]; [e.a, e.b, e.c] = per; e.t = tot;
         e.miss = exItems().filter(({ it }) => exScore(it, ex.ans[it.id], ex.open[it.id]) < it.pts - 0.01).map(({ it }) => it.id); save();
