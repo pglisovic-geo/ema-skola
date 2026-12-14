@@ -834,7 +834,7 @@ const FIG = (() => {
   }
   return { plan, carte, bandes, ligne, picto, colonnes, blocs, jetons, tableau, reponses, eq, haricots };
 })();
-// Contenu de la vežbanka. Source : Éclair de génie 3e année, Étape 1, pages 28 à 32 (DOC 1 « Les dinosaures », DOC 2 « Les fossiles », Bilan).
+// Contenu de la vežbanka. Source : Éclair de génie 3e année, Étape 1, pages 23 à 32 (démarche, expérience, DOC 1, DOC 2, Bilan).
 // Les faits viennent de ces pages, avec les mots du livre. Les animaux des nouvelles situations sont inventés.
 
 // Questions du thème d’avant en sciences (« Les animaux et la nuit »), règle 8.
@@ -857,12 +857,13 @@ const TOPIC = {
   testDate: '2026-12-16',
   revIcon: 'trex',
   examIcon: 'fossile',
+  examVersion: 2, // pages 23 à 27 ajoutées : un ancien test commencé repart de zéro
   examInstant: true, // demandé par papa : dans le test, chaque réponse est corrigée tout de suite
   plan: [
     'Samedi 12 décembre : les leçons 1, 2 et 3.',
-    'Dimanche 13 décembre : 5 minutes de questions de mémoire, puis les leçons 4, 5 et 6.',
-    'Lundi 14 décembre : « Mon test d’entraînement », sans regarder les leçons.',
-    'Mardi 15 décembre : seulement une révision éclair courte.',
+    'Dimanche 13 décembre : les leçons 4, 5 et 6.',
+    'Lundi 14 décembre : les leçons 7 et 8.',
+    'Mardi 15 décembre : « Mon test d’entraînement », sans regarder les leçons.',
   ],
   oldQs: OLD_QS,
 };
@@ -1096,11 +1097,103 @@ const LESSONS = [
         check: ['Ils étudient des fossiles.', 'Dents plates : herbivore.', 'Dents pointues et tranchantes : carnivore.'] },
     ],
   },
+  {
+    id: 'l7', title: 'La grande question', pages: 'p. 23 à 25', icon: 'loupe',
+    retenir: [
+      'La question de la leçon : comment sait-on que les dinosaures ont existé ?',
+      'On le sait parce qu’ils ont laissé des traces dans la roche : les fossiles.',
+      'Les dinosaures n’ont pas côtoyé les humains préhistoriques : ils avaient disparu avant.',
+      'Les étapes de la démarche : se poser une question, émettre une hypothèse, réaliser une expérience, se documenter, tirer une conclusion.',
+      'Un muscle ne peut pas former un fossile de dinosaure. Un os, une dent, un œuf, une empreinte et un excrément, oui.',
+    ],
+    acts: [
+      { id: 'a1', type: 'order', title: 'Les étapes de ta démarche', help: 'Touche les étapes dans l’ordre.', steps: [
+        { t: 'Se poser une question', hint: 'Tout commence quand on se demande quelque chose.' },
+        { t: 'Émettre une hypothèse', hint: 'Avant de vérifier, on dit ce qu’on pense.' },
+        { t: 'Réaliser une expérience', hint: 'On vérifie avec ses mains.' },
+        { t: 'Se documenter', hint: 'On lit les DOC 1 et DOC 2.' },
+        { t: 'Tirer une conclusion', hint: 'C’est la toute fin : la réponse.' },
+      ] },
+      { id: 'a2', type: 'multi', title: 'Trouve l’intrus', q: 'Qu’est-ce qui ne peut PAS former un fossile de dinosaure ?', opts: [
+        { t: 'un muscle', ok: true },
+        { t: 'un os', why: 'Un os est une partie dure : il peut devenir un fossile.' },
+        { t: 'une dent', why: 'Une dent est une partie dure.' },
+        { t: 'un œuf', why: 'On a découvert de nombreux œufs fossiles.' },
+        { t: 'une empreinte', why: 'Il existe des empreintes fossiles.' },
+        { t: 'un excrément', why: 'Il existe des excréments fossiles.' },
+      ] },
+      { id: 'q', type: 'quiz', title: 'Mini-quiz', qs: [
+        { q: 'Comment sait-on que les dinosaures ont existé ?', hint: 'Cherche ce qui est resté jusqu’à aujourd’hui.', opts: [
+          { t: 'Ils ont laissé des traces dans la roche.', ok: true, why: 'Ce sont les fossiles.' },
+          { t: 'Ils ont côtoyé des humains préhistoriques.', why: 'Les dinosaures avaient disparu avant les humains.' },
+          { t: 'Des gens les ont filmés.', why: 'Les vidéos de dinosaures sont des images inventées à l’ordinateur.' }] },
+        { q: 'Quand on dit ce qu’on pense avant de vérifier, on émet une…', write: ['hypothèse', 'une hypothèse'], hint: 'Le mot commence par « hy… ».', why: 'Une hypothèse.' },
+        { strict: true, q: 'Écris bien le mot. La trace laissée par une patte est une…', write: ['empreinte', 'une empreinte'], hint: 'Le mot commence par « em… ».', why: 'Une empreinte : e-m-p-r-e-i-n-t-e.' },
+        { strict: true, q: 'Écris bien le mot. Les traces et les restes conservés dans la roche sont des…', write: ['fossiles', 'des fossiles', 'fossile'], hint: 'Deux « s » au milieu.', why: 'Des fossiles : f-o-s-s-i-l-e-s.' },
+        { strict: true, q: 'Écris bien le mot. La profondeur de l’empreinte indique son…', write: ['poids', 'le poids'], hint: 'Il y a un « d » qu’on n’entend pas.', why: 'Son poids : p-o-i-d-s.' },
+        { strict: true, q: 'Écris bien le mot. Le dinosaure au très long cou est le…', write: ['brachiosaure', 'le brachiosaure'], hint: 'Il commence par « bra… ».', why: 'Le brachiosaure.' },
+      ] },
+    ],
+  },
+  {
+    id: 'l8', title: 'L’expérience : de faux fossiles', pages: 'p. 26 et 27', icon: 'oeufdino',
+    retenir: [
+      'Le but : comprendre la formation d’un fossile.',
+      'La pâte : 125 ml de sel de table, 250 ml de farine et 75 ml d’eau.',
+      'On façonne une galette d’environ 2 cm, on huile un côté de l’objet, on l’enfonce, on laisse sécher environ une semaine, puis on retire l’objet.',
+      'On obtient la forme de l’objet dans la pâte. Ce n’est pas un vrai fossile : un vrai fossile se forme lentement, dans la roche, pendant des millions d’années.',
+      'Tous les animaux ne deviennent pas des fossiles : les tissus mous se décomposent ou sont dévorés.',
+      'Les os fossilisés donnent de l’information sur les dinosaures. Les excréments fossiles renseignent sur leur alimentation.',
+    ],
+    acts: [
+      { id: 'a1', type: 'match', title: 'La bonne quantité', help: 'Glisse chaque quantité sur le bon ingrédient.',
+        bins: [{ key: 's', label: 'Le sel de table' }, { key: 'f', label: 'La farine' }, { key: 'e', label: 'L’eau' }],
+        items: [
+          { label: '125 ml', bin: 's', hint: 'C’est la moitié de la quantité de farine.', why: '125 ml de sel.' },
+          { label: '250 ml', bin: 'f', hint: 'C’est la plus grande quantité.', why: '250 ml de farine.' },
+          { label: '75 ml', bin: 'e', hint: 'C’est la plus petite quantité.', why: '75 ml d’eau.' },
+        ] },
+      { id: 'a2', type: 'order', title: 'La marche à suivre', help: 'Touche les sept étapes dans l’ordre.', steps: [
+        { t: 'Mélanger le sel, la farine et l’eau pour obtenir une pâte.', hint: 'Il faut d’abord fabriquer la pâte.' },
+        { t: 'Façonner une galette d’environ 2 cm d’épaisseur.', hint: 'Que fait-on avec la pâte ?' },
+        { t: 'Déposer la galette au centre de l’assiette d’aluminium.', hint: 'La galette a besoin d’une place.' },
+        { t: 'Mettre une mince couche d’huile sur un côté de l’objet.', hint: 'On prépare l’objet avant de l’enfoncer.' },
+        { t: 'Enfoncer l’objet, côté huilé, dans la galette.', hint: 'L’objet et la galette se rencontrent.' },
+        { t: 'Laisser sécher la pâte environ une semaine.', hint: 'Il faut attendre.' },
+        { t: 'Retirer l’objet.', hint: 'C’est la toute dernière étape.' },
+      ] },
+      { id: 'a3', type: 'tf', title: 'Vrai ou faux ?', items: [
+        { s: 'On retire l’objet avant de laisser sécher la pâte.', a: false, why: 'La pâte sèche environ une semaine sans retirer l’objet.' },
+        { s: 'On peut faire sécher la galette plus vite près d’une source de chaleur.', a: true, why: 'Cela réduit le temps d’attente.' },
+        { s: 'La galette séchée est un vrai fossile.', a: false, why: 'C’est un faux fossile : on l’a fabriqué.' },
+        { s: 'Tous les animaux deviennent des fossiles quand ils meurent.', a: false, why: 'Souvent, le corps se décompose ou se fait manger.' },
+        { s: 'Les excréments fossiles renseignent sur l’alimentation.', a: true, why: 'On apprend ce que l’animal mangeait.' },
+      ] },
+      { id: 'q', type: 'quiz', title: 'Mini-quiz', qs: [
+        { q: 'Quel est le but de l’expérience ?', hint: 'Relis la ligne BUT de la page 26.', opts: [
+          { t: 'comprendre la formation d’un fossile', ok: true, why: 'C’est le BUT de la page 26.' },
+          { t: 'apprendre à cuisiner des galettes', why: 'La pâte au sel ne se mange pas pour cette expérience.' },
+          { t: 'trouver de vrais os de dinosaure', why: 'On fabrique de faux fossiles, on ne fouille pas.' }] },
+        { q: 'Que remarque-t-on après avoir retiré l’objet ?', hint: 'Regarde la galette à la place de l’objet.', opts: [
+          { t: 'La forme de l’objet est restée dans la pâte.', ok: true, why: 'Comme une empreinte.' },
+          { t: 'La galette est redevenue de la farine.', why: 'La pâte a séché et garde sa forme.' },
+          { t: 'L’objet s’est transformé en roche.', why: 'On a retiré l’objet : il n’a pas changé en roche.' }] },
+        { q: 'Combien de temps la pâte sèche-t-elle environ ?', hint: 'C’est plus long qu’une journée.', opts: [
+          { t: 'une semaine', ok: true, why: 'Environ une semaine.' },
+          { t: 'une heure', why: 'C’est beaucoup trop court.' },
+          { t: 'des millions d’années', why: 'Ça, c’est pour un vrai fossile.' }] },
+      ] },
+      { id: 'a4', type: 'explain', title: 'Explique avec tes mots (d’après toi)', q: 'Est-ce que tous les animaux deviennent des fossiles quand ils meurent ? Explique.',
+        fields: ['Ma réponse'],
+        model: ['Non. Souvent, les animaux se font manger ou leur corps se décompose. Pour devenir un fossile, il faut des parties dures qui se retrouvent ensevelies sous des couches de sol.'],
+        check: ['J’ai répondu non.', 'Le corps se décompose ou se fait manger.', 'Il faut être enseveli, ou avoir des parties dures.'] },
+    ],
+  },
 ];
 
 const EXAM = {
   title: 'Les dinosaures et les fossiles',
-  sub: 'Éclair de génie, pages 28 à 32',
+  sub: 'Éclair de génie, pages 23 à 32',
   consignes: [
     'Avant de commencer, lis toutes les consignes.',
     'Lis chaque question deux fois.',
@@ -1116,23 +1209,33 @@ const EXAM = {
         { s: 'Le vélociraptor chassait en groupe.', a: true, why: 'Le livre dit qu’il chassait en groupe.' },
         { s: 'Les excréments des animaux peuvent se fossiliser.', a: true, why: 'On a retrouvé des excréments fossiles.' },
       ] },
-      { id: 'A2', k: 'cols', pts: 8, q: 'Carnivore ou herbivore ? Fais un « x » dans la bonne colonne.', cols: ['Carnivore', 'Herbivore'], rows: [
+      { id: 'A2', k: 'cols', pts: 4, q: 'Carnivore ou herbivore ? Fais un « x » dans la bonne colonne.', cols: ['Carnivore', 'Herbivore'], rows: [
         { s: 'le tyrannosaure rex', a: [0], why: 'Le T. rex et le vélociraptor étaient carnivores.' },
         { s: 'le tricératops', a: [1], why: 'Le tricératops et le brachiosaure étaient herbivores.' },
         { s: 'le brachiosaure', a: [1] },
         { s: 'le vélociraptor', a: [0] },
       ] },
-      { id: 'A3', k: 'fill', pts: 10, q: 'Complète avec la banque. Chaque mot sert une seule fois.', bank: ['bipède', 'fossiles', 'météorite', 'paléontologues', 'quadrupède'],
+      { id: 'A3', k: 'fill', pts: 5, q: 'Complète avec la banque. Chaque mot sert une seule fois.', bank: ['bipède', 'fossiles', 'météorite', 'paléontologues', 'quadrupède'],
         t: ['Les scientifiques qui étudient les êtres vivants d’autrefois sont des ', { w: ['paléontologues'] }, '. Les traces et les restes conservés dans la roche sont des ', { w: ['fossiles'] }, '. Un animal qui marche sur deux pattes est ', { w: ['bipède'] }, '. Un animal qui marche sur quatre pattes est ', { w: ['quadrupède'] }, '. Un corps solide venu de l’espace qui atteint la Terre est une ', { w: ['météorite'] }, '.'],
         why: 'paléontologues, fossiles, bipède, quadrupède, météorite.' },
-      { id: 'A4', k: 'order', pts: 8, q: 'La formation d’un fossile : numérote les étapes de 1 à 4.',
+      { id: 'A4', k: 'order', pts: 4, q: 'La formation d’un fossile : numérote les étapes de 1 à 4.',
         items: ['Les mouvements de la Terre font remonter les couches de roches.', 'Le dinosaure meurt.', 'Les paléontologues découvrent le fossile.', 'Les os sont ensevelis sous des couches de sol.'], a: [3, 1, 4, 2],
         why: 'Mort, ensevelissement, remontée des roches, découverte.' },
-      { id: 'A5', k: 'multi', pts: 6, q: 'Coche ce que les paléontologues ont retrouvé comme fossiles de dinosaures.', opts: [
+      { id: 'A5', k: 'multi', pts: 4, q: 'Coche ce que les paléontologues ont retrouvé comme fossiles de dinosaures.', opts: [
         { t: 'des os', ok: true }, { t: 'des œufs', ok: true }, { t: 'des photos' }, { t: 'des griffes', ok: true }, { t: 'des vêtements' }, { t: 'des excréments', ok: true },
       ], why: 'Des os, des dents, des œufs, des griffes, des empreintes et même des excréments.' },
-      { id: 'A6', k: 'mc', pts: 4, q: 'Il y a environ combien de temps que les dinosaures ont disparu ?', opts: ['65 ans', '65 000 ans', '65 millions d’années', '200 millions d’années'], a: 2, why: 'Environ 65 millions d’années.' },
-      { id: 'A7', k: 'write', pts: 4, n: 1, q: 'La profondeur d’une empreinte donne une bonne indication de quoi ?', accept: [['poids', 'le poids', 'du poids', 'son poids', 'le poids de l’animal', 'du poids de l’animal', 'le poids du dinosaure', 'du poids du dinosaure', 'de son poids']], show: 'le poids', why: 'La profondeur renseigne sur le poids.' },
+      { id: 'A6', k: 'mc', pts: 3, q: 'Il y a environ combien de temps que les dinosaures ont disparu ?', opts: ['65 ans', '65 000 ans', '65 millions d’années', '200 millions d’années'], a: 2, why: 'Environ 65 millions d’années.' },
+      { id: 'A7', k: 'write', pts: 3, n: 1, q: 'La profondeur d’une empreinte donne une bonne indication de quoi ?', accept: [['poids', 'le poids', 'du poids', 'son poids', 'le poids de l’animal', 'du poids de l’animal', 'le poids du dinosaure', 'du poids du dinosaure', 'de son poids']], show: 'le poids', why: 'La profondeur renseigne sur le poids.' },
+      { id: 'A8', k: 'order', pts: 5, q: 'Les étapes de la démarche : numérote-les de 1 à 5.',
+        items: ['Réaliser une expérience', 'Se poser une question', 'Tirer une conclusion', 'Émettre une hypothèse', 'Se documenter'], a: [3, 1, 5, 2, 4],
+        why: 'Question, hypothèse, expérience, documentation, conclusion.' },
+      { id: 'A9', k: 'tf', pts: 8, q: 'L’expérience des faux fossiles : vrai ou faux ?', items: [
+        { s: 'La pâte est faite de sel, de farine et d’eau.', a: true, why: 'Sel, farine et eau.' },
+        { s: 'On huile un côté de l’objet avant de l’enfoncer.', a: true, why: 'Puis on enfonce le côté huilé.' },
+        { s: 'On laisse sécher la pâte environ une heure.', a: false, why: 'Environ une semaine.' },
+        { s: 'On pose la galette au centre d’une assiette d’aluminium.', a: true, why: 'C’est la troisième étape.' },
+      ] },
+      { id: 'A10', k: 'mc', pts: 4, q: 'Comment sait-on que les dinosaures ont existé ?', opts: ['Parce qu’ils ont côtoyé des humains préhistoriques.', 'Parce qu’ils ont laissé des traces dans la roche.', 'Parce qu’il en reste dans les zoos.'], a: 1, why: 'Ce sont les fossiles.' },
     ] },
     { key: 'b', name: 'Partie B', lvl: 'Niveau difficile', pts: 30, items: [
       { id: 'B1', k: 'open', pts: 8, lines: 4, q: 'Quelles sont les deux hypothèses sur la disparition des dinosaures ? Et pourquoi les dinosaures n’ont-ils pas survécu ensuite ?',
@@ -1142,11 +1245,12 @@ const EXAM = {
         { t: 'le nombre de doigts', ok: true }, { t: 'la couleur de la peau' }, { t: 'si l’animal marchait ou courait', ok: true }, { t: 'le bruit qu’il faisait' }, { t: 'son poids', ok: true }, { t: 's’il vivait seul ou en groupe', ok: true },
       ], why: 'Aussi s’il était bipède ou quadrupède.' },
       { id: 'B3', k: 'mc', pts: 4, q: 'On découvre un animal disparu avec de longues dents pointues et tranchantes. Que peut-on dire ?', opts: ['Il mangeait de la viande.', 'Il mangeait des feuilles.', 'Il était très lent.'], a: 0, why: 'Dents pointues et tranchantes : carnivore.' },
-      { id: 'B4', k: 'open', pts: 6, lines: 4, q: 'Pourquoi retrouve-t-on des os et des dents fossiles, mais presque jamais des muscles ?',
-        model: ['Les muscles sont des tissus mous : ils se décomposent rapidement et disparaissent. Les os et les dents sont durs : ils se transforment lentement en roches.'],
-        check: [{ t: 'Les muscles sont mous et se décomposent (ou sont dévorés).', p: 3 }, { t: 'Les os et les dents sont durs et se transforment en roches.', p: 3 }] },
-      { id: 'B5', k: 'mc', pts: 3, q: 'Le long cou du brachiosaure lui servait probablement à…', opts: ['boire au fond de la mer', 'atteindre les plus hautes feuilles des arbres', 'se battre avec ses cornes'], a: 1, why: 'Il était herbivore : il mangeait des feuilles.' },
-      { id: 'B6', k: 'write', pts: 3, n: 1, q: 'Comment appelle-t-on le régime d’un animal qui mange des végétaux ? (Le régime…)', accept: [['herbivore', 'le régime herbivore', 'régime herbivore', 'un régime herbivore', 'est herbivore', 'le régime est herbivore']], show: 'herbivore', why: 'Herbivore : composé de végétaux.' },
+      { id: 'B4', k: 'open', pts: 6, lines: 3, q: 'Dans l’expérience des faux fossiles, quel est le but ? Et que remarques-tu quand tu retires l’objet ?',
+        model: ['Le but est de comprendre la formation d’un fossile. Quand on retire l’objet, sa forme reste dans la pâte.'],
+        check: [{ t: 'Comprendre la formation d’un fossile.', p: 3 }, { t: 'La forme de l’objet reste dans la pâte.', p: 3 }] },
+      { id: 'B5', k: 'open', pts: 6, lines: 3, dap: true, q: 'Dans l’expérience, as-tu créé un vrai fossile ? Explique ta réponse.',
+        model: ['Non, je l’ai fabriqué avec de la pâte en une semaine. Un vrai fossile se forme très lentement, dans la roche, pendant des millions d’années.'],
+        check: [{ t: 'Non.', p: 2 }, { t: 'On l’a fabriqué avec de la pâte.', p: 2 }, { t: 'Un vrai fossile met très longtemps à se former, dans la roche.', p: 2 }] },
     ] },
     { key: 'c', name: 'Partie C', lvl: 'Défi', pts: 20, items: [
       { id: 'C1', k: 'open', pts: 8, lines: 4, q: 'Un paléontologue trouve, pour un animal inventé : des dents plates et beaucoup d’empreintes de la même sorte, très proches les unes des autres. Elles montrent que l’animal marchait sur quatre pattes. Que peux-tu dire de cet animal ? Explique avec les indices.',
@@ -1155,9 +1259,9 @@ const EXAM = {
       { id: 'C2', k: 'open', pts: 6, lines: 3, q: 'Comment sait-on que les oiseaux ont eu des ancêtres dinosaures ?',
         model: ['On a trouvé le fossile d’un dinosaure avec des plumes, comme les oiseaux.'],
         check: [{ t: 'On a trouvé un fossile de dinosaure.', p: 2 }, { t: 'Ce dinosaure avait des plumes.', p: 4 }] },
-      { id: 'C3', k: 'open', pts: 6, lines: 3, q: 'Personne n’a jamais vu de dinosaure vivant. Explique pourquoi, et dis comment on les connaît quand même.',
-        model: ['Les dinosaures ont disparu il y a environ 65 millions d’années, bien avant les êtres humains. On les connaît grâce aux fossiles étudiés par les paléontologues.'],
-        check: [{ t: 'Ils ont disparu avant qu’il y ait des êtres humains.', p: 3 }, { t: 'On les connaît grâce aux fossiles (étudiés par les paléontologues).', p: 3 }] },
+      { id: 'C3', k: 'open', pts: 6, lines: 3, dap: true, q: 'Est-ce que tous les animaux deviennent des fossiles quand ils meurent ? Explique ta réponse.',
+        model: ['Non. Beaucoup se font manger ou se décomposent. Il faut des parties dures qui sont ensevelies sous des couches de sol et qui se transforment en roche.'],
+        check: [{ t: 'Non.', p: 2 }, { t: 'Le corps se fait manger ou se décompose.', p: 2 }, { t: 'Il faut des parties dures ensevelies qui deviennent de la roche.', p: 2 }] },
     ] },
   ],
 };</script>
@@ -1707,7 +1811,8 @@ const EXAM = {
         const inp = f.querySelector('input'); const ck = btn('btn', 'Vérifier');
         const check = () => {
           const val = inp.value.trim(); if (!val) return;
-          if (Q.write.some(w => norm(w) === norm(val))) {
+          const cmp = Q.strict ? (t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim()) : norm;
+          if (Q.write.some(w => cmp(w) === cmp(val))) {
             inp.disabled = true; ck.disabled = true; inp.classList.add('right'); gotIt();
             api.fb('ok', `<b>${esc(praise())}</b> ${esc(Q.why || '')}`); nextBtn();
           } else {
@@ -1905,7 +2010,8 @@ const EXAM = {
   }
   function renderExam() {
     const v = $('#view'); v.innerHTML = '';
-    ST.ex = ST.ex || {}; const ex = ST.ex; ex.ans = ex.ans || {}; ex.open = ex.open || {};
+    if (T.examVersion && ST.ex && ST.ex.v !== T.examVersion) ST.ex = { v: T.examVersion };
+    ST.ex = ST.ex || { v: T.examVersion }; const ex = ST.ex; ex.ans = ex.ans || {}; ex.open = ex.open || {};
     v.appendChild(el('div', 'lhead', `<span class="big">${ic(T.examIcon || 'loupe')}</span><div class="t"><h2>${esc('Mon test d’entraînement')}</h2><span class="pg">${esc(EX.sub || '')}</span></div>`));
     const cons = el('section', 'act exam-cons', `<h3>Consignes</h3><ul>${EX.consignes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
       <p class="hint-small">${esc(T.examInstant ? 'Il n’y a pas d’indice. Après chaque réponse, tu vois tout de suite si c’est juste. Les erreurs servent à apprendre.' : 'Pendant le test, il n’y a pas d’indice et pas de correction. La correction vient quand tu touches « J’ai fini ». C’est un entraînement : les erreurs servent à apprendre.')}</p>`);
@@ -1953,7 +2059,7 @@ const EXAM = {
     } else {
       end.appendChild(el('p', null, esc('Regarde chaque correction. Les questions où tu n’as pas tous les points : refais la leçon qui en parle, puis une révision éclair.')));
       const again = btn('btn alt', 'Refaire le test');
-      again.addEventListener('click', () => confirmBox(end, 'Effacer tes réponses et refaire le test ? Ton résultat reste dans « Pour papa ».', () => { ST.ex = {}; save(); go('test'); }));
+      again.addEventListener('click', () => confirmBox(end, 'Effacer tes réponses et refaire le test ? Ton résultat reste dans « Pour papa ».', () => { ST.ex = { v: T.examVersion }; save(); go('test'); }));
       end.appendChild(again);
     }
     v.appendChild(end);
