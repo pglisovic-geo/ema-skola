@@ -862,8 +862,8 @@ const TOPIC = {
   plan: [
     'Samedi 12 décembre : les leçons 1, 2 et 3.',
     'Dimanche 13 décembre : les leçons 4, 5 et 6.',
-    'Lundi 14 décembre : les leçons 7 et 8.',
-    'Mardi 15 décembre : « Mon test d’entraînement », sans regarder les leçons.',
+    'Lundi 14 décembre : « Mon test d’entraînement » sans regarder les leçons, puis les leçons 7 et 8.',
+    'Mardi 15 décembre : seulement une révision éclair courte.',
   ],
   oldQs: OLD_QS,
 };
@@ -1130,8 +1130,8 @@ const LESSONS = [
         { q: 'Quand on dit ce qu’on pense avant de vérifier, on émet une…', write: ['hypothèse', 'une hypothèse'], hint: 'Le mot commence par « hy… ».', why: 'Une hypothèse.' },
         { strict: true, q: 'Écris bien le mot. La trace laissée par une patte est une…', write: ['empreinte', 'une empreinte'], hint: 'Le mot commence par « em… ».', why: 'Une empreinte : e-m-p-r-e-i-n-t-e.' },
         { strict: true, q: 'Écris bien le mot. Les traces et les restes conservés dans la roche sont des…', write: ['fossiles', 'des fossiles', 'fossile'], hint: 'Deux « s » au milieu.', why: 'Des fossiles : f-o-s-s-i-l-e-s.' },
-        { strict: true, q: 'Écris bien le mot. La profondeur de l’empreinte indique son…', write: ['poids', 'le poids'], hint: 'Il y a un « d » qu’on n’entend pas.', why: 'Son poids : p-o-i-d-s.' },
-        { strict: true, q: 'Écris bien le mot. Le dinosaure au très long cou est le…', write: ['brachiosaure', 'le brachiosaure'], hint: 'Il commence par « bra… ».', why: 'Le brachiosaure.' },
+        { strict: true, q: 'Écris bien le mot. La profondeur de l’empreinte indique son…', write: ['poids', 'le poids', 'son poids'], hint: 'Il y a un « d » qu’on n’entend pas.', why: 'Son poids : p-o-i-d-s.' },
+        { strict: true, q: 'Écris bien le mot. Le dinosaure au très long cou est le…', write: ['brachiosaure', 'le brachiosaure', 'un brachiosaure'], hint: 'Il commence par « bra… ».', why: 'Le brachiosaure.' },
       ] },
     ],
   },
@@ -1387,7 +1387,7 @@ const EXAM = {
     const r = el('div', 'rev', `<div><h2>Révision éclair</h2><p>${esc(revSize() + ' questions mélangées de toutes les leçons.' + nOld + ' Fais-la souvent !')}</p></div>`);
     const rb = btn('btn', 'Commencer'); rb.addEventListener('click', () => go('rev')); r.appendChild(rb); v.appendChild(r);
     if (EX) {
-      const ex = ST.ex || {};
+      const ex = (ST.ex && !(T.examVersion && ST.ex.v !== T.examVersion)) ? ST.ex : {};
       const r2 = el('div', 'rev extest', `<div><h2>${esc('Mon test d’entraînement')}</h2><p>${esc(ex.done ? 'Tu l’as fait. Tu peux revoir ta correction ou le refaire.' : (T.examInstant ? 'Parties A, B et C. Tu vois tout de suite si ta réponse est juste. Fais-le quand tu as fini les leçons, sans les regarder.' : 'Le même test que sur papier : parties A, B et C. Fais-le 2 ou 3 jours avant l’évaluation, quand tu as fini les leçons, sans regarder les leçons.'))}</p></div>`);
       const tb = btn('btn', ex.done ? 'Voir ma correction' : ex.started ? 'Continuer' : 'Commencer'); tb.addEventListener('click', () => go('test')); r2.appendChild(tb); v.appendChild(r2);
     }
@@ -1714,12 +1714,12 @@ const EXAM = {
     shuffle(A.items).forEach(it => {
       const chip = btn('chip' + (it.icon ? '' : ' txt'), `${it.icon ? ic(it.icon) : ''}<span>${esc(it.label)}</span>`);
       chip._it = it;
-      let down = null, ghost = null, hot = null, suppress = false, lastY = 0, raf = 0;
+      let down = null, ghost = null, hot = null, suppress = false, lastX = 0, lastY = 0, raf = 0;
       const edgeScroll = () => {
         if (!ghost) { raf = 0; return; }
         const H = window.innerHeight, zone = 70;
         const dy = lastY > H - zone ? 14 : lastY < zone + 40 ? -14 : 0;
-        if (dy) window.scrollBy(0, dy);
+        if (dy && !binAt(lastX, lastY)) window.scrollBy(0, dy); // pas de défilement quand le doigt est déjà sur une case
         raf = requestAnimationFrame(edgeScroll);
       };
       chip.addEventListener('pointerdown', e => {
@@ -1734,7 +1734,7 @@ const EXAM = {
           ghost.style.width = Math.min(chip.offsetWidth, window.innerWidth * 0.6) + 'px'; document.body.appendChild(ghost); chip.style.opacity = '.35';
         }
         if (ghost) {
-          e.preventDefault(); lastY = e.clientY; if (!raf) raf = requestAnimationFrame(edgeScroll);
+          e.preventDefault(); lastX = e.clientX; lastY = e.clientY; if (!raf) raf = requestAnimationFrame(edgeScroll);
           ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px';
           { const r = ghost.getBoundingClientRect(), m = 6, W = window.innerWidth, H = window.innerHeight; // garder le fantôme dans l’écran
             const dx = r.left < m ? m - r.left : (r.right > W - m ? W - m - r.right : 0), dy = r.top < m ? m - r.top : (r.bottom > H - m ? H - m - r.bottom : 0);
@@ -2078,7 +2078,9 @@ const EXAM = {
     const ex = ST.ex; ex.chk = ex.chk || {}; ex.chk[it.id] = true;
     if (exItems().every(x => ex.chk[x.it.id])) {
       ex.done = true; ex.d1 = today(); ST.exLog = ST.exLog || []; ST.exLog.push({ d: today() }); ex.logIdx = ST.exLog.length - 1;
-      save(); const y = window.scrollY; renderExam(); window.scrollTo(0, y); return;
+      // garder à l’écran la question qu’on vient de vérifier, même si « Mes points » s’ajoute au-dessus
+      const i = [...document.querySelectorAll('.exq')].indexOf(card), top = card.getBoundingClientRect().top;
+      save(); renderExam(); const c2 = document.querySelectorAll('.exq')[i]; if (c2) window.scrollBy(0, c2.getBoundingClientRect().top - top); return;
     }
     save(); card.replaceWith(exItem(it, n, false, updTot));
   }
